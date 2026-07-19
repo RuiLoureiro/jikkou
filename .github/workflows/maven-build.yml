@@ -167,5 +167,10 @@ jobs:
     - name: 'Build native image'
       run: ./mvnw -ntp -B package -Pnative -DskipTests
 
+    - name: 'Verify skill-documented CLI commands'
+      run: |
+        VERSION=$(./mvnw -ntp org.apache.maven.plugins:maven-help-plugin:3.1.0:evaluate -Dexpression=project.version -q -DforceStdout)
+        JIKKOU_BIN="./cli/target/jikkou-cli-${VERSION}-runner" ./e2e/verify-skill-commands.sh skills
+
     - name: 'Run e2e tests'
       run: ./e2e/run-tests.sh --skip-build
